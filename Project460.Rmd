@@ -1,0 +1,259 @@
+---
+title: "Untitled"
+author: "Jackson Drahos"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(readxl)
+Final_cleaned <- read_excel("TCO Knee Study Data.xlsx")
+View(Final_cleaned)
+
+library(dplyr)
+```
+
+
+```{r}
+Data_IR <- Final_cleaned
+
+Data_IR <- filter(Data_IR, Trajectory == 'ATT 30')
+
+```
+
+```{r}
+permutation_test <- function(data, response_var = "Calculated_IR", Trajectory = "IR 45", group_var = "State", 
+                         n_permutations = 10000, alpha = 0.05, seed = 123) {
+  # Set seed for reproducibility
+  set.seed(seed)
+  
+  # Calculate the observed F-statistic
+  # Properly handle column names with spaces by using backticks
+  formula <- as.formula(paste0("`", response_var, "` ~ `", group_var, "`"))
+  observed_anova <- aov(formula, data = data)
+  observed_f <- summary(observed_anova)[[1]]["F value"][[1]][1]
+  
+  # Storage for permutation F-statistics
+  f_stats <- numeric(n_permutations)
+  
+  # Permutation test
+  for (i in 1:n_permutations) {
+    # Create a copy of the original data
+    permuted_data <- data
+    
+    # Shuffle the response variable
+    permuted_data[[response_var]] <- sample(data[[response_var]])
+    
+    # Perform ANOVA on permuted data
+    perm_anova <- aov(formula, data = permuted_data)
+    
+    # Store the F-statistic
+    f_stats[i] <- summary(perm_anova)[[1]]["F value"][[1]][1]
+  }
+  
+  # Calculate the critical value at the specified alpha level
+  critical_value <- quantile(f_stats, 1 - alpha)
+  
+  # Create histogram of F-statistics
+  hist_plot <- hist(f_stats, breaks = 50, 
+                   main = "Distribution of F-statistics under Null Hypothesis",
+                   xlab = "F-statistic", col = "lightblue", border = "white")
+  
+  # Add vertical lines for critical value and observed F-statistic
+  abline(v = critical_value, col = "red", lwd = 2, lty = 2)
+  abline(v = observed_f, col = "blue", lwd = 2)
+  
+  # Add legend
+  legend("topright", 
+         legend = c("Critical Value", "Observed F-statistic"), 
+         col = c("red", "blue"), 
+         lty = c(2, 1), 
+         lwd = 2)
+  
+  # Calculate p-value
+  p_value <- mean(f_stats >= observed_f)
+  
+  # Return results
+  return(list(
+    observed_f = observed_f,
+    f_stats = f_stats,
+    critical_value = critical_value,
+    p_value = p_value,
+    significant = observed_f > critical_value
+  ))
+}
+
+```
+
+
+```{r}
+results_df <- data.frame(
+  test_info = character(),
+  p_value = numeric(),
+  stringsAsFactors = FALSE
+)
+```
+
+```{r}
+Data_IR <- Final_cleaned
+
+Data_IR <- filter(Data_IR, Trajectory == 'ATT 90')
+
+```
+
+```{r}
+
+# Modified permutation test function to handle the data frame correctly
+permutation_test <- function(data, response_var = "Posterior", group_var = "State", 
+                         trajectory = "ATT 90", n_permutations = 10000, alpha = 0.05, seed = 123) {
+  # Set seed for reproducibility
+  set.seed(seed)
+  
+  # Calculate the observed F-statistic
+  # Properly handle column names with spaces by using backticks
+  formula <- as.formula(paste0("`", response_var, "` ~ `", group_var, "`"))
+  observed_anova <- aov(formula, data = data)
+  observed_f <- summary(observed_anova)[[1]]["F value"][[1]][1]
+  
+  # Storage for permutation F-statistics
+  f_stats <- numeric(n_permutations)
+  
+  # Permutation test
+  for (i in 1:n_permutations) {
+    # Create a copy of the original data
+    permuted_data <- data
+    
+    # Shuffle the response variable
+    permuted_data[[response_var]] <- sample(data[[response_var]])
+    
+    # Perform ANOVA on permuted data
+    perm_anova <- aov(formula, data = permuted_data)
+    
+    # Store the F-statistic
+    f_stats[i] <- summary(perm_anova)[[1]]["F value"][[1]][1]
+  }
+  
+  # Calculate p-value
+  p_value <- mean(f_stats >= observed_f)
+  
+  # Create the test info string that combines response_var and trajectory
+  test_info <- if(is.null(trajectory)) {
+    response_var
+  } else {
+    paste(response_var, trajectory, sep = ", ")
+  }
+  
+  # Add to the global results_df (notice we use <<- which assigns to the global environment)
+  # This is a way to modify the global variable from within the function
+  results_df <<- rbind(results_df, data.frame(
+    test_info = test_info,
+    p_value = p_value,
+    stringsAsFactors = FALSE
+  ))
+  
+  # Rest of the function remains the same
+  # Calculate the critical value at the specified alpha level
+  critical_value <- quantile(f_stats, 1 - alpha)
+  
+  # Return results
+  return(list(
+    observed_f = observed_f,
+    f_stats = f_stats,
+    critical_value = critical_value,
+    p_value = p_value,
+    significant = p_value < alpha
+  ))
+}
+
+```
+
+```{r}
+results <- permutation_test(Data_IR)
+```
+
+```{r}
+if(nrow(results_df) > 0) {
+  results_df <- results_df[-nrow(results_df), ]
+  print("Last row removed successfully.")
+} else {
+  print("The data frame is empty, no rows to remove.")
+}
+```
+
+```{r}
+# Set the significance threshold
+alpha_threshold <- 0.000909090
+
+# Create new significance column based on p-values in column 2 (p_value)
+results_df$Bonferroni_Significance <- ifelse(results_df$p_value < alpha_threshold,
+                                 "Significant", 
+                                 "Not Significant")
+
+```
+
+```{r}
+library(stats)
+```
+
+```{r}
+results_df$p_adjusted_BH <- p.adjust(results_df$p_value, method = "BH")
+```
+
+```{r}
+alpha_threshold <- .05
+
+results_df$Significance <- ifelse(results_df$p_value < alpha_threshold,
+                                 "Significant", 
+                                 "Not Significant")
+```
+
+```{r}
+alpha_threshold <- 0.05
+
+# Create new significance column based on p-values in column 2 (p_value)
+results_df$BH_Significance <- ifelse(results_df$p_adjusted_BH < alpha_threshold,
+                                 "Significant", 
+                                 "Not Significant")
+```
+
+```{r}
+head(results_df)
+table(results_df$BH_Significance)
+```
+
+```{r}
+filtered_data <- Final_cleaned %>%
+  filter(
+    Trajectory == "ATT 90",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL", "ACL Intact")
+  )
+```
+
+```{r}
+ggplot(filtered_data, aes(x = State, y = `Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+

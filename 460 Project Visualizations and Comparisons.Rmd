@@ -1,0 +1,682 @@
+---
+title: "460 Project Visualizations and Comparisons"
+author: "Jackson Drahos"
+date: "`r Sys.Date()`"
+output: html_document
+editor_options: 
+  chunk_output_type: inline
+---
+
+```{r}
+library(readxl)
+UTF_8Final_cleaned_with_Intact <- read_excel("UTF-8Final_cleaned_with_Intact_and_Deficient.xlsx")
+```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+library(viridis)
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "ATT 90",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR15
+ggplot(filtered_data, aes(x = State, y = `Calculated_Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State at Trajectory IR 30",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated IR",
+    
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 15",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR30
+ggplot(filtered_data, aes(x = State, y = `Calculated_Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Posterior by State at Trajectory Pivot15",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "ATT 30",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR45
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 30",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot30
+ggplot(filtered_data, aes(x = State, y = `Calculated_Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Posterior by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 15",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot15
+ggplot(filtered_data, aes(x = State, y = `Calculated_Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Posterior by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 60",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR60
+ggplot(filtered_data, aes(x = State, y = `Calculated_Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Posterior by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 75",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR75
+ggplot(filtered_data, aes(x = State, y = `Calculated_Posterior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Posterior by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 0",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR0 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 15",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR15 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 30",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR30 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 45",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR45 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 60",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR60 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 75",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR75 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "IR 90",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#IR90 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 15",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot 15 Valgus
+ggplot(filtered_data, aes(x = State, y = `Calculated_Valgus`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Valgus by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 15",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot 15 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 15",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot 15 Valgus
+ggplot(filtered_data, aes(x = State, y = `Calculated_Valgus`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Valgus by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 30",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot 30 Superior
+ggplot(filtered_data, aes(x = State, y = `Calculated_Superior`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Superior by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 30",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot 30 Valgus
+ggplot(filtered_data, aes(x = State, y = `Calculated_Valgus`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated Valgus by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
+
+```{r}
+filtered_data <- UTF_8Final_cleaned_with_Intact %>%
+  filter(
+    Trajectory == "Pivot 30",
+    State %in% c("ACL Deficient", "ACLR", "ACLR + ML LET", "ACLR + ALL")
+  )
+```
+
+```{r}
+#Pivot 30 IR
+ggplot(filtered_data, aes(x = State, y = `Calculated_IR`, fill = State)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.size = 2) +
+  theme_minimal() +
+  scale_fill_viridis_d() +  # Use viridis color palette for better distinction
+  labs(
+    title = "Distribution of Calculated IR by State",
+    subtitle = "Box Plot Analysis",
+    x = "State",
+    y = "Calculated Posterior",
+    caption = "Source: Final_cleaned dataset"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    plot.subtitle = element_text(size = 12, color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate state labels for better readability
+    legend.position = "none",  # Remove redundant legend
+    panel.grid.major.y = element_line(color = "gray90"),
+    panel.grid.minor = element_blank()
+  ) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white")  # Add mean markers
+```
